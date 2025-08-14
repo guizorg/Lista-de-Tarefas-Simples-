@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Tarefas</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        li.concluida {
+            text-decoration: line-through;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Minha Lista de Tarefas</h1>
+
+    <!-- Formulário -->
+    <form id="form-tarefa">
+        <input type="text" id="nome-tarefa" placeholder="Digite uma tarefa" required>
+        <button type="submit">Adicionar</button>
+    </form>
+
+    <!-- Lista de tarefas -->
+    <ul id="lista-tarefas"></ul>
+
+    <script>
+        $(document).ready(function () {
+            // 2) Ao submeter o formulário, adicionar item à lista
+            $('#form-tarefa').submit(function (e) {
+                e.preventDefault(); // Evita recarregar a página
+
+                const nomeTarefa = $('#nome-tarefa').val().trim();
+                if (nomeTarefa !== '') {
+                    $('#lista-tarefas').append('<li>' + nomeTarefa + '</li>');
+                    $('#nome-tarefa').val(''); // Limpa o campo
+                }
+            });
+
+            // 3) Ao clicar em um item, aplicar linha em cima (line-through)
+            $('#lista-tarefas').on('click', 'li', function () {
+                $(this).toggleClass('concluida');
+            });
+        });
+    </script>
+
+</body>
+</html>
+<!
